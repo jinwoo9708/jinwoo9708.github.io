@@ -1,0 +1,4 @@
+{% assign c = site.data.cats | where: 'key', include.key | first %}
+{% assign posts = site.categories[include.key] %}
+<section class="page-head" style="--c: {{ c.color }}"><span class="ico">{{ c.icon }}</span><div><h1>{{ c.name }}</h1><p>{{ c.desc }} · 글 {{ posts.size }}개</p></div></section>
+<section class="grid">{% for post in posts %}{% include card.html post=post %}{% endfor %}</section>

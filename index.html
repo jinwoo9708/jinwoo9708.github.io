@@ -1,47 +1,28 @@
 ---
 layout: default
 ---
-{% assign trans = site.data.values[site.lan] %}
-{% for post in paginator.posts %}
-<div class="well article">
-
-    <span class="post-date">
-        <!--
-        {% assign d = post.date | date: "%d" | plus:'0' %}
-        {{ post.date | date: "%B" }}
-        {% case d %}
-        {% when 1 or 21 or 31 %}{{ d }}st,
-        {% when 2 or 22 %}{{ d }}nd,
-        {% when 3 or 23 %}{{ d }}rd,
-        {% else %}{{ d }}th,
-        {% endcase %}
-        {{ post.date | date: "%Y" }}
-        -->
-        {% assign date_format = site.date_format.title %}
-        {{ post.date | date: date_format }}
-    </span>
-    
-    <h2>
-        <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
-    </h2>
-    
-    <div class="post-description">
-        {{ post.description }}
-    </div>
-    
-</div>
-{% endfor %}
-
-<div class="pagination">
-  {% if paginator.previous_page %}
-      {% if paginator.previous_page == 1 %}
-        <a class="btn btn-default" href="{{ site.baseurl}}/index.html" class="previous">Newer</a>
-      {% else %}
-        <a class="btn btn-default" href="{{ site.baseurl}}/page{{ paginator.previous_page }}" class="previous">Newer</a>
-      {% endif %}
-  {% endif %}
-  <span class="page_number ">{{ trans.page }}: {{ paginator.page }} of {{ paginator.total_pages }}</span>
-  {% if paginator.next_page %}
-    <a class="btn btn-default" href="{{ site.baseurl}}/page{{ paginator.next_page }}" class="next">Older</a>
-  {% endif %}
+{% if paginator.page == 1 %}
+<section class="hero">
+  <p class="eyebrow">DATA ENGINEERING NOTES</p>
+  <h1>데이터를 옮기고,<br>기록을 남깁니다.</h1>
+  <p class="sub">{{ site.description }}의 작업 노트 · 글 {{ site.posts.size }}개</p>
+  <input id="q" type="search" placeholder="글 검색 (제목·설명·태그)" autocomplete="off" aria-label="글 검색">
+</section>
+<section class="cats">
+  {% for c in site.data.cats %}
+  <a class="cat" href="{{ site.baseurl }}/{{ c.key }}.html" style="--c: {{ c.color }}">
+    <span class="ico">{{ c.icon }}</span><b>{{ c.name }}</b><small>{{ c.desc }}</small><em>{{ site.categories[c.key].size }}</em>
+  </a>
+  {% endfor %}
+</section>
+{% endif %}
+<section id="results" class="grid" hidden></section>
+<div id="listing">
+  <h2 class="section">{% if paginator.page == 1 %}최근 글{% else %}글 목록 · {{ paginator.page }}쪽{% endif %}</h2>
+  <section class="grid">{% for post in paginator.posts %}{% include card.html post=post %}{% endfor %}</section>
+  <nav class="pager">
+    {% if paginator.previous_page %}<a href="{{ site.baseurl }}{% if paginator.previous_page == 1 %}/{% else %}/page{{ paginator.previous_page }}{% endif %}">← 최신</a>{% else %}<span></span>{% endif %}
+    <small>{{ paginator.page }} / {{ paginator.total_pages }}</small>
+    {% if paginator.next_page %}<a href="{{ site.baseurl }}/page{{ paginator.next_page }}">이전 글 →</a>{% else %}<span></span>{% endif %}
+  </nav>
 </div>

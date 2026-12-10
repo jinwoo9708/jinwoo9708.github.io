@@ -1,23 +1,10 @@
 ---
 layout: default
 ---
-
-<div class="well article">
-{% assign sortedtags = site.tags | sort %}
-{% for tag in sortedtags %}
-    <h2>{{ tag[0] | capitalize }}</h2>
-    <ul>
-        {% assign pages_list = tag[1] %}
-        {% for node in pages_list %}
-            {% if node.title != null %}
-            {% if group == null or group == node.group %}
-                <li><span class="post-date">
-                    {% assign date_format = site.date_format.tag %}
-                    {{ node.date | date: date_format }} </span></span><a href="{{ site.baseurl}}{{ node.url }}"> {{ node.title }}</a></li>
-            {% endif %}
-            {% endif %}
-        {% endfor %}
-        {% assign pages_list = nil %}
-    </ul>
-{% endfor %}    
-</div>
+<section class="page-head"><div><h1>태그</h1><p>눌러서 해당 글로 이동</p></div></section>
+{% assign sorted = site.tags | sort %}
+<p class="tags">{% for t in sorted %}<a href="#{{ t[0] | slugify }}">{{ t[0] }} <em>{{ t[1].size }}</em></a>{% endfor %}</p>
+{% for t in sorted %}
+<h2 class="section" id="{{ t[0] | slugify }}">{{ t[0] }}</h2>
+<ul class="rows">{% for post in t[1] %}<li><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title | strip }}</a><time>{{ post.date | date: '%Y.%m.%d' }}</time></li>{% endfor %}</ul>
+{% endfor %}

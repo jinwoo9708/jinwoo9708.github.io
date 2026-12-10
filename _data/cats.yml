@@ -1,0 +1,20 @@
+- key: data_engineering
+  name: Data Engineering
+  icon: "🛢️"
+  color: "#6c5ce7"
+  desc: Airflow, 파이프라인, 데이터 처리
+- key: programming
+  name: Programming
+  icon: "💻"
+  color: "#0984e3"
+  desc: 언어와 알고리즘, 개발 기록
+- key: aws
+  name: AWS
+  icon: "☁️"
+  color: "#e67e22"
+  desc: 클라우드 서비스 정리
+- key: github_blog
+  name: GitHub Blog
+  icon: "📝"
+  color: "#00a884"
+  desc: 이 블로그를 만든 과정

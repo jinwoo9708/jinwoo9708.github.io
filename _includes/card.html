@@ -1,0 +1,7 @@
+{% assign cat = site.data.cats | where: 'key', include.post.categories[0] | first %}
+<a class="card" href="{{ site.baseurl }}{{ include.post.url }}" style="--c: {{ cat.color | default: '#6c5ce7' }}">
+  <span class="chip">{{ cat.name | default: include.post.categories[0] }}</span>
+  <h3>{{ include.post.title | strip }}</h3>
+  <p>{{ include.post.description | strip_html | truncate: 90 }}</p>
+  <time>{{ include.post.date | date: '%Y.%m.%d' }}</time>
+</a>
