@@ -1,3 +1,7 @@
+- url: "https://naru.dpdns.org/"
+  title: "Naru"
+  class : ""
+
 - url: "https://github.com/jinwoo9708"
   title: "GitHub"
   class : "icon-jjw-github"

@@ -24,6 +24,7 @@
       {% for c in site.data.cats %}{% assign u = '/' | append: c.key | append: '.html' %}<a href="{{ site.baseurl }}{{ u }}" {% if page.url == u or page.categories contains c.key %}class="on"{% endif %}>{{ c.name }}</a>{% endfor %}
       <a href="{{ site.baseurl }}/tags.html" {% if page.url == '/tags.html' %}class="on"{% endif %}>태그</a>
       <a href="{{ site.baseurl }}/about.html" {% if page.url == '/about.html' %}class="on"{% endif %}>소개</a>
+      <a class="out" href="https://naru.dpdns.org/" rel="noopener">Naru ↗</a>
     </nav>
   </header>
   <main class="wrap">{{ content }}</main>
