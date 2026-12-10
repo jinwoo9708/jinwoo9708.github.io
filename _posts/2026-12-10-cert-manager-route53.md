@@ -1,11 +1,11 @@
 ---
 layout: post
 title: "Traefik 과 cert-manager, Route53 으로 인증서 자동 발급하기"
-categories: data_engineering
+categories: infra
 tags: Kubernetes cert-manager Traefik Route53 TLS Rancher
 description: VM 에 올린 RKE2 에서 DNS-01 방식으로 Let's Encrypt 인증서를 발급한 기록
 ---
-[Rancher 를 고른 이유](/data_engineering/2026/12/10/rancher-kubernetes-platform.html)에 이어, 이번에는 인증서 부분입니다. VM 에 올린 RKE2 클러스터에서 Rancher 와 테스트 서비스에 HTTPS 를 붙였습니다.
+[Rancher 를 고른 이유](/infra/2026/12/10/rancher-kubernetes-platform.html)에 이어, 이번에는 인증서 부분입니다. VM 에 올린 RKE2 클러스터에서 Rancher 와 테스트 서비스에 HTTPS 를 붙였습니다.
 
 ## Traefik 에도 ACME 가 있는데 cert-manager 를 쓴 이유
 

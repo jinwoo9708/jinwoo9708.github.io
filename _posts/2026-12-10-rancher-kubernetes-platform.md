@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "개발자가 직접 배포하는 Kubernetes 환경: Rancher 를 고른 이유"
-categories: data_engineering
+categories: infra
 tags: Kubernetes Rancher RKE2 RBAC 플랫폼
 description: Docker Swarm 과 Kubernetes, Portainer 와 KubeSphere 와 Rancher 를 비교하고 PoC 한 과정
 ---

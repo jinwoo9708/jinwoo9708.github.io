@@ -3,6 +3,11 @@
   icon: "🛢️"
   color: "#6c5ce7"
   desc: Airflow, 파이프라인, 데이터 처리
+- key: infra
+  name: 인프라
+  icon: "🛠️"
+  color: "#636e72"
+  desc: Kubernetes, 배포, 인증서
 - key: programming
   name: Programming
   icon: "💻"
