@@ -18,3 +18,8 @@
   icon: "📝"
   color: "#00a884"
   desc: 이 블로그를 만든 과정
+- key: naru
+  name: Naru 만들기
+  icon: "⛵"
+  color: "#e84393"
+  desc: 직접 만든 홈페이지 개발기
