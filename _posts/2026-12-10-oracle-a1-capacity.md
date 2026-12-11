@@ -1,10 +1,66 @@
 ---
 layout: post
-title: "Oracle Cloud 무료 A1 서버, 'Out of host capacity'를 스크립트로 약 12시간 만에 만든 기록"
+title: "Oracle Cloud A1 Out of host capacity 해결: 자동 재시도로 12시간 만에 생성"
 categories: naru
-tags: Oracle_Cloud A1 PowerShell 자동화
-description: Out of host capacity 를 재시도 스크립트로 넘긴 기록
+lastmod: 2026-12-11 09:00:00 +0900
+tags: Oracle_Cloud Always_Free A1 Out_of_host_capacity PowerShell 자동화
+description: Oracle Cloud 무료 A1 서버가 Out of host capacity 로 안 만들어질 때, 자동 재시도 스크립트와 AI 에게 시키는 프롬프트
 ---
+Oracle Cloud 무료 A1 서버를 만들다가 `Out of host capacity` 를 만났다면, 먼저 이것만 보세요. 콘솔에서는 `Out of capacity for shape VM.Standard.A1.Flex` 처럼 보이기도 합니다.
+
+- **원인:** 설정이 틀린 게 아니라, 그 순간 무료로 줄 자리가 없는 것입니다.
+- **해결:** 자리가 날 때까지 생성 요청을 자동으로 반복했습니다.
+- **결과:** 약 150번 시도해 처음부터 약 11시간 45분 만에 만들어졌습니다(뭄바이 리전). 걸리는 시간은 때와 리전에 따라 다를 수 있습니다.
+
+## Out of host capacity 해결: AI 에게 시키기
+직접 따라 하기 번거로우면 Claude Code 같은, 내 PC 에서 명령을 실행하는 AI 에게 아래를 그대로 붙여넣으세요. Windows 기준입니다.
+
+```text
+Oracle Cloud Always Free A1 서버(VM.Standard.A1.Flex, 2 OCPU, 12GB)를 만들고 싶은데
+Out of host capacity 가 나. 아래 저장소의 launch.ps1 로 자동 재시도하게 해줘.
+https://github.com/jinwoo9708/oci-a1-retry
+
+순서
+1. README 와 launch.ps1 을 먼저 읽고, 무엇을 하는 스크립트인지 설명해줘.
+2. OCI CLI 설치와 API 키 설정을 도와줘. 내가 콘솔에서 눌러야 하는 건
+   어디를 누르는지 알려줘.
+3. 내 홈 리전을 확인해. 스크립트는 뭄바이(ap-mumbai-1) 기준이라, 다른 리전이면
+   $region, dry run 의 AD 값, 리전 확인 오류 문구를 같이 바꿔.
+4. launch-settings.example.json 을 launch-settings.json 으로 복사해 값을 채워.
+   compartmentId 는 tenancy OCID 를 쓰고, 서브넷이 없으면 만드는 법을 알려줘.
+   runtimeDir 폴더는 미리 만들어.
+5. -Mode Check 로 점검하고 결과를 보여줘.
+6. 내가 확인한 뒤에만 -Mode Start 를 실행해.
+
+지킬 것
+- API 키와 SSH 개인 키 내용은 화면에 출력하거나 채팅에 붙여달라고 하지 마.
+- 키와 설정 파일은 git 이나 클라우드 동기화 폴더에 두지 마.
+- 무료 한도를 넘는 사양이나 유료 리소스는 만들지 마.
+- 재시도 간격을 더 짧게 바꾸지 마. 429 가 나서 더 느려져.
+```
+
+스크립트는 작업 스케줄러로 돌기 때문에 **PC 가 켜져 있고 로그인한 상태**여야 합니다. 5일이 지나면 스스로 멈춥니다.
+
+## OCI CLI 로 A1 인스턴스 자동 생성 직접 하기
+1. OCI CLI 를 설치하고 API 키 설정(`config`)을 만듭니다.
+2. [저장소](https://github.com/jinwoo9708/oci-a1-retry)를 받아 `launch-settings.example.json` 을 `launch-settings.json` 으로 복사하고 값을 채웁니다. `runtimeDir` 폴더는 미리 만듭니다.
+3. 점검합니다. 아무것도 만들지 않습니다.
+4. 시작하고, 상태를 확인합니다.
+
+```powershell
+.\launch.ps1 -Mode Check  -OciPath <oci.exe 경로>
+.\launch.ps1 -Mode Start  -OciPath <oci.exe 경로>
+.\launch.ps1 -Mode Status
+.\launch.ps1 -Mode Stop     # 멈출 때
+```
+
+## Oracle Cloud A1 생성에서 자주 묻는 것
+**429(TooManyRequests)가 나면?** 요청이 너무 잦다는 뜻입니다. 스크립트는 5분 쉬었다가 다시 시도합니다.
+
+**서버가 두 개 만들어지지 않나?** 같은 이름의 인스턴스가 있는지 확인하고, 있으면 멈춥니다.
+
+**비용이 드나?** Always Free 사양으로 만들었습니다. 본인 계정의 요금제와 무료 한도는 먼저 확인하세요.
+
 ## 왜 Oracle Cloud 로 옮겼나
 처음에는 집에 있는 윈도우 PC 에서 서비스를 운영했습니다. 그런데 윈도우 업데이트가 걸리는 등 PC 가 꺼지는 일이 잦아서, 서비스가 안 되는 경우가 가끔 있었습니다. 항상 켜져 있는 서버가 필요해서 Oracle Cloud 의 무료 A1 서버로 옮기기로 했습니다.
 
@@ -54,5 +110,6 @@ Terraform 단계를 빼고 인스턴스 생성 API를 직접 부르는 `launch.p
 - 429를 피하려면 많이 두드리는 것보다 천천히 오래 두드리는 편이 낫습니다.
 - 자동 재시도는 반드시 "이미 만들어졌는지"를 확인하는 안전장치(중복 방지)와 마감 시간이 있어야 합니다.
 
-## 스크립트
-사용한 PowerShell 스크립트는 GitHub 에 올려 두었습니다: [jinwoo9708/oci-a1-retry](https://github.com/jinwoo9708/oci-a1-retry)
+## 이어서 읽기
+- [집 PC 한 대로 서비스 운영하기: Docker Compose + Cloudflare Tunnel](/naru/2026/11/14/home-pc-docker-tunnel.html)
+- [휴대폰으로 내 서버에서 개발하기: Claude Code 원격 접속 붙여두기](/naru/2026/12/10/claude-remote-dev.html)
