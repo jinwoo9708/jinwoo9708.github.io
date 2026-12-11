@@ -5,6 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title | strip | escape }} · {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ page.description | default: site.description | strip | escape }}">
+  {% assign canonical = page.url | replace: 'index.html', '' | prepend: site.baseurl | prepend: site.url %}
+  {% assign summary = page.description | default: site.description | strip_html | strip %}
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ page.title | default: site.name | strip | escape }}">
+  <meta property="og:description" content="{{ summary | escape }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/images/apple-touch-icon.png">
+  {% if page.layout == 'post' %}<script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting",
+   "headline":{{ page.title | strip | jsonify }},
+   "description":{{ summary | jsonify }},
+   "datePublished":{{ page.date | date_to_xmlschema | jsonify }},
+   "inLanguage":"ko",
+   "mainEntityOfPage":{{ canonical | jsonify }},
+   "author":{"@type":"Person","name":{{ site.name | jsonify }},"url":{{ site.url | jsonify }}}}
+  </script>{% endif %}
   <link rel="icon" href="{{ site.baseurl }}/assets/images/favicon.png">
   <link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/images/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
