@@ -38,6 +38,7 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="{{ site.baseurl }}/"><span class="mark">J</span>{{ site.name }}</a>
+      <small id="visits" style="margin:0 auto 0 12px;padding-right:8px;min-width:0;font-size:12px;line-height:1.4;color:var(--muted)" title="약 4시간 늦게 반영, 오늘은 오전 9시부터" hidden></small>
       <button id="theme" class="icon-btn" type="button" aria-label="밝기 전환">◐</button>
     </div>
     <nav class="wrap tabs">
@@ -51,9 +52,7 @@
   <main class="wrap">{{ content }}</main>
   <footer class="wrap foot">
     <div>{% for l in site.data.links %}<a href="{{ l.url | remove: '<' | remove: '>' }}" rel="noopener">{{ l.title }}</a>{% endfor %}<a href="{{ site.baseurl }}/feed.xml">RSS</a></div>
-    <small>© {{ site.time | date: '%Y' }} {{ site.name }}</small>
-    <small id="visits" style="flex-basis:100%" title="약 4시간 늦게 반영, 오늘은 오전 9시부터" hidden></small>
-  </footer>
+    <small>© {{ site.time | date: '%Y' }} {{ site.name }}</small>  </footer>
   <script src="{{ site.baseurl }}/assets/js/site.js?v={{ site.time | date: '%s' }}"></script>
   <script src="{{ site.baseurl }}/assets/js/visits.js?v={{ site.time | date: '%s' }}"></script>
 </body>

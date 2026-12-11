@@ -19,7 +19,7 @@
   Promise.all([read('visit.json?start=' + today), read('visit.json'), read('TOTAL.json')]).then(function (n) {
     var el = document.getElementById('visits'), f = function (x) { return x.toLocaleString('ko-KR'); };
     // TOTAL 에는 'visit' 항목도 들어 있어서 뺀다
-    el.textContent = '오늘 방문 ' + f(n[0]) + ' · 누적 방문 ' + f(n[1]) + ' · 누적 조회 ' + f(Math.max(n[2] - n[1], 0));
+    el.textContent = '오늘 ' + f(n[0]) + ' · 누적 ' + f(n[1]) + ' · 조회 ' +f(Math.max(n[2] - n[1], 0));
     el.hidden = false;
   }).catch(function () {});
 })();
